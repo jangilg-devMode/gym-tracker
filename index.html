@@ -420,6 +420,7 @@ async function syncFromCloud() {
     const json = await res.json();
     if (json.ok && Array.isArray(json.logs)) {
       saveLogs(json.logs);
+      state.draft = {}; // <-- clears the pre-sync defaults so Log tab reloads fresh numbers
       setSyncStatus("• Synced", "#10b981");
       render();
     } else {
